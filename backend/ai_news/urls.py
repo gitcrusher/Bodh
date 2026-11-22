@@ -22,3 +22,11 @@ try:
 except ImportError:
     pass
 
+# News module routes
+try:
+    import news.urls  # noqa: F401
+    urlpatterns.append(path("api/v1/news/", include("news.urls")))
+except ImportError:
+    pass
+
+
