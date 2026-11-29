@@ -6,6 +6,3 @@ class LearningConfig(AppConfig):
     name = "learning"
     verbose_name = "Learning — Knowledge Calibration & Personalization"
 
-    def ready(self) -> None:
-        # Wire up any signals if needed in future
-        pass

@@ -1,3 +1,4 @@
+from django.utils import timezone
 """
 learning/models.py — Step 2: Knowledge Calibration & Personalization
 
@@ -71,7 +72,8 @@ class QuizQuestion(models.Model):
     design.md §7: option order is randomised per attempt (done in the view).
     """
 
-    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="questions")
+    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="questions", null=True, blank=True)
+    card_id = models.IntegerField(null=True, blank=True, db_index=True)
     difficulty = models.CharField(
         max_length=10, choices=Difficulty.choices, default=Difficulty.MEDIUM
     )
@@ -152,7 +154,8 @@ class QuizSession(models.Model):
     """
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="quiz_sessions")
-    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="quiz_sessions")
+    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="quiz_sessions", null=True, blank=True)
+    session_type = models.CharField(max_length=30, default="calibration")
     state = models.CharField(
         max_length=12, choices=SessionState.choices, default=SessionState.ACTIVE
     )

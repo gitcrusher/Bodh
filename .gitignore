@@ -147,6 +147,7 @@ client/android/*.iml
 !.vscode/extensions.json
 
 # Scratch & Temporary Folders
+.cache/
 scratch/
 */scratch/
 temp/
@@ -156,3 +157,4 @@ tmp/
 *~
 .gemini/
 .antigravity/
+.aider*

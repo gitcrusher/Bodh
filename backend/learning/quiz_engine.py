@@ -171,7 +171,7 @@ def submit_answer(session: QuizSession, question_id: int, chosen_index: int) -> 
 # ---------------------------------------------------------------------------
 
 def _finalize_session(session: QuizSession, correct: int, total: int) -> None:
-    """Mark session completed and update the LearnerProfile."""
+    """Mark session completed and update the LearnerProfile or KnowledgeCycle."""
     score = correct / total if total > 0 else 0.0
     level = _score_to_level(score)
 
@@ -181,7 +181,8 @@ def _finalize_session(session: QuizSession, correct: int, total: int) -> None:
     session.completed_at = datetime.now(tz=timezone.utc)
     session.save(update_fields=["state", "final_score", "assigned_level", "completed_at"])
 
-    _update_profile(session.user, session.topic, score, level, correct, total)
+    if session.topic is not None:
+        _update_profile(session.user, session.topic, score, level, correct, total)
 
 
 def _score_to_level(score: float) -> str:
